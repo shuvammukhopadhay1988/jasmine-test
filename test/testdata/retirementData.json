@@ -1,0 +1,50 @@
+{
+  "fullDetails": [
+    {
+      "currentAge": 40,
+      "retirementAge": 68,
+      "currentIncome": 100000,
+      "spouseIncome": 75000,
+      "savings": 500000,
+      "contribution": 10,
+      "increase": 0.25,
+      "ssIncome": "yes",
+      "ssOverride": "4000",
+      "additionalIncome": 500,
+      "years": 20,
+      "inflation": "yes",
+      "inflationRate": 3,
+      "percentIncome": 75,
+      "preReturn": 8,
+      "postReturn": 5
+    },
+    {
+      "currentAge": 30,
+      "retirementAge": 65,
+      "currentIncome": 80000,
+      "spouseIncome": 60000,
+      "savings": 200000,
+      "contribution": 12,
+      "increase": 0.3,
+      "ssIncome": "no",
+      "ssOverride": "0",
+      "additionalIncome": 300,
+      "years": 25,
+      "inflation": "no",
+      "percentIncome": 70,
+      "preReturn": 7,
+      "postReturn": 4
+    }
+  ],
+  "ageValidation": [
+    {
+      "currentAge": 121,
+      "retirementAge": 122,
+      "currentIncome": 100000,
+      "spouseIncome": 75000,
+      "savings": 500000,
+      "contribution": 10,
+      "increase": 0.25
+    }
+  ]
+}

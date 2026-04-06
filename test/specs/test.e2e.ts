@@ -1,70 +1,66 @@
-import { expect } from '@wdio/globals'
-import RetirementPage from '../pageobjects/retirement.page'
+import { expect } from '@wdio/globals';
+import RetirementPage from '../pageobjects/retirement.page';
+import logger from '../utils/logger';
+import retirementData from '../testdata/retirementData.json';
 
-describe('My Retirement application', () => {
-    const data = [
-        {
-            currentAge: 40,
-            retirementAge: 68,
-            currentIncome: 100000,
-            spouseIncome: 75000,
-            savings: 500000,
-            contribution: 10,
-            increase: 0.25,
-            ssIncome: 'yes',
-            ssOverride: '4000',
-            additionalIncome: 500,
-            years: 20,
-            inflation: 'yes',
-            inflationRate: 3,
-            percentIncome: 75,
-            preReturn: 8,
-            postReturn: 5
-        }
-    ];
-    it('should calculate retirement amounts', async () => {
-        await RetirementPage.open()
+/**
+ * Retirement Calculator Tests
+ * Data-driven from retirementData.json
+ */
+describe('Retirement Calculator - Full Scenarios', () => {
 
-        await expect(RetirementPage.header).toBeExisting()
-        await expect(RetirementPage.header).toHaveText(
-            expect.stringContaining('Pre-retirement calculator'))
+    retirementData.fullDetails.forEach((data) => {
+        it(`should calculate retirement for currentAge=${data.currentAge}, retirementAge=${data.retirementAge}`, async () => {
+            await RetirementPage.open();
+            logger.info('Opened retirement calculator page');
 
-        //close the popup and ensure it is closed
+            await RetirementPage.closePopup();
+
+            await RetirementPage.enterRetirementDetails(data);
+            logger.info('Entered retirement details');
+
+            await RetirementPage.selectSocialSecurity(data.ssIncome, data.ssOverride);
+            logger.info('Selected social security option');
+
+            await RetirementPage.clickAdjustDefaultValues();
+            logger.info('Opened adjust default values modal');
+
+            await RetirementPage.verifyAdjustDefaultsModalOpened();
+            logger.info('Verified adjust default values modal opened');
+
+            await RetirementPage.enterAdditionalDetails(data);
+            logger.info('Entered additional adjustment details');
+
+            await RetirementPage.clickSaveChanges();
+            logger.info('Saved changes in adjust defaults');
+
+            await RetirementPage.clickCalculate();
+            logger.info('Clicked calculate');
+
+            const result = await RetirementPage.getResults();
+            logger.info('Calculated retirement result succesfully');
+
+            expect(result.length).toBeGreaterThan(0);
+        });
+    });
+
+});
+
+describe('Retirement Calculator - Mandatory Fields', () => {
+    it('should validate all mandatory fields', async () => {
+        await RetirementPage.open();
         await RetirementPage.closePopup();
-        await expect(RetirementPage.popup).not.toBeDisplayed();
+        await RetirementPage.verifyMandatoryFields();
+        logger.info('Verified mandatory field errors successfully');
+    });
+});
 
-        // When the user enters retirement details
-        await RetirementPage.enterRetirementDetails(data[0]);
-
-        // And selects social security income
-        await RetirementPage.selectSocialSecurity(
-            data[0].ssIncome,
-            data[0].ssOverride
-        );
-
-        // And clicks adjust default values
-        await RetirementPage.clickAdjustDefaultValues();
-
-        // And enters additional adjustment details
-        await RetirementPage.enterAdditionalDetails(data[0]);
-
-        // And clicks save changes in adjust defaults
-        await RetirementPage.clickSaveChanges();
-
-        // Then clicks calculate final amount
-        await RetirementPage.clickCalculate();
-
-        // Print the calculated retirement amount to terminal
-        await RetirementPage.getResults();
-    })
-})
-
-describe('Retirement Calculator - Mandatory Fields', () => {  
-  it('should validate all mandatory fields', async () => {
-    await RetirementPage.open()
-    await RetirementPage.closePopup();
-//   call mandatory fields validation method
-    await RetirementPage.verifyMandatoryFields();
-  });
-
+describe('Retirement Calculator - Age Validation', () => {
+    retirementData.ageValidation.forEach((ageData) => {
+        it(`should validate age warnings for currentAge=${ageData.currentAge}, retirementAge=${ageData.retirementAge}`, async () => {
+            await RetirementPage.open();
+            await RetirementPage.closePopup();
+            await RetirementPage.verifyAgeValidation(ageData);
+        });
+    });
 });
