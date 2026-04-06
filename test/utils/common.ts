@@ -14,9 +14,9 @@ class Common {
         try {
             await element.waitForClickable({ timeout: 5000 });
             await element.click();
-            logger.info(`Clicked on element: ${element}`);
+            logger.info(`Clicked on element successfully - ${await element.selector}`);
         } catch (error) {
-            logger.error(`Error clicking element: ${element} - ${error}`);
+            logger.error(`Error clicking element: ${error}`);
             throw error;
         }
     }
@@ -31,9 +31,9 @@ class Common {
             await element.waitForDisplayed({ timeout: 5000 });
             await element.clearValue();
             await element.setValue(value.toString());
-            logger.info(`Set value "${value}" in element: ${element}`);
+            logger.info(`Set value "${value}" in input field`);
         } catch (error) {
-            logger.error(`Error setting value in element: ${element} - ${error}`);
+            logger.error(`Error setting value in input field: ${error}`);
             throw error;
         }
     }
@@ -55,9 +55,9 @@ class Common {
             // Enter the value
             await element.addValue(value.toString());
 
-            logger.info(`Entered value "${value}" into element: ${element}`);
+            logger.info(`Entered value "${value}" into input field`);
         } catch (error: any) {
-            logger.error(`Error entering value in element: ${element} - ${error.message}`);
+            logger.error(`Error entering value in input field - ${error.message}`);
             throw error;
         }
     }
@@ -106,9 +106,9 @@ class Common {
     public static async waitForElement(element: ChainablePromiseElement, timeout = 5000) {
         try {
             await element.waitForDisplayed({ timeout });
-            logger.info(`Element is displayed: ${element}`);
+            logger.info(`Element is displayed`);
         } catch (error) {
-            logger.error(`Element not displayed within ${timeout}ms: ${element}`);
+            logger.error(`Element not displayed within ${timeout}ms`);
             throw error;
         }
     }
