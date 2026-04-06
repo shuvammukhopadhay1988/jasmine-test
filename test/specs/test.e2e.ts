@@ -59,6 +59,7 @@ describe('Retirement Calculator - Age Validation', () => {
             await RetirementPage.open();
             await RetirementPage.closePopup();
             await RetirementPage.verifyAgeValidation(ageData);
+            logger.info('Verified age validation warnings successfully');
         });
     });
 });

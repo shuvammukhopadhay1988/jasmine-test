@@ -39,7 +39,7 @@ class RetirementPage extends Page {
 
     public get saveChangesButton() { return $('//button[@type="button" and contains(text(),"Save changes")]'); }
     public get calculateBtn() { return $('//button[@type="button" and contains(text(),"Calculate")]'); }
-    public get result() { return $('#result-message'); }
+    public get fullresultButton() { return $('//button[contains(., "See full results")]'); }
 
     // ===== Error messages =====
     public get currentAgeError() { return $('#invalid-current-age-error'); }
@@ -163,7 +163,9 @@ class RetirementPage extends Page {
 
     public async getResults(): Promise<string> {
         try {
-            await common.waitForElement(this.result, 10000);
+            await common.waitForElement(this.fullresultButton, 10000);
+            await common.clickElement(this.fullresultButton);
+            
             const text = await this.resultsMessage.getText();
             logger.info(`Retrieved results: ${text}`);
             return text;
